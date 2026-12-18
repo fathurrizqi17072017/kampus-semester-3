@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h3>Konversi Satuan Suhu</h3>
+    <input type="number" id="nilaiSuhu" placeholder="Masukkan suhu" value="100">
+    <select id="satuanAwal">
+        <option value="C">Celcius (C)</option>
+        <option value="F">Fahrenheit (F)</option>
+        <option value="R">Reamur (R)</option>
+    </select>
+    <button onclick="konversiSuhu()">Konversi</button>
+    <p id="outputSuhu"></p>
+
+    <script>
+        function konversiSuhu() {
+            let nilai = parseFloat(document.getElementById("nilaiSuhu").value);
+            let satuan = document.getElementById("satuanAwal").value;
+            let c, f, r;
+
+            if (satuan === "C") {
+                c = nilai; f = (9 / 5 * c) + 32; r = (4 / 5) * c;
+            } else if (satuan === "F") {
+                f = nilai; c = 5 / 9 * (f - 32); r = 4 / 9 * (f - 32);
+            } else {
+                r = nilai; c = (5 / 4) * r; f = (9 / 4 * r) + 32;
+            }
+
+            document.getElementById("outputSuhu").innerHTML =
+                `Celcius: ${c.toFixed(2)} °C | Fahrenheit: ${f.toFixed(2)} °F | Reamur: ${r.toFixed(2)} °R`;
+        }
+    </script>
+</body>
+
+</html>

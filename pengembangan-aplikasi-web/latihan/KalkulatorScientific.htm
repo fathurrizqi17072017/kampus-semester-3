@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h3>Kalkulator Scientific</h3>
+    <input type="number" id="layar" placeholder="Masukkan angka" style="width:220px; padding:5px;"><br><br>
+    <button onclick="hitungSci('sin')">sin (deg)</button>
+    <button onclick="hitungSci('cos')">cos (deg)</button>
+    <button onclick="hitungSci('tan')">tan (deg)</button>
+    <button onclick="hitungSci('sqrt')">√x</button>
+    <button onclick="hitungSci('pow2')">x²</button>
+    <button onclick="hitungSci('log')">log10</button>
+    <button onclick="document.getElementById('layar').value=''">C</button>
+    <p id="hasilSci">Hasil: -</p>
+
+    <script>
+        function hitungSci(operasi) {
+            let x = parseFloat(document.getElementById("layar").value);
+            if (isNaN(x)) return alert("Masukkan angka terlebih dahulu!");
+            let rad = x * (Math.PI / 180);
+            let res = 0;
+
+            switch (operasi) {
+                case 'sin': res = Math.sin(rad); break;
+                case 'cos': res = Math.cos(rad); break;
+                case 'tan': res = Math.tan(rad); break;
+                case 'sqrt': res = Math.sqrt(x); break;
+                case 'pow2': res = Math.pow(x, 2); break;
+                case 'log': res = Math.log10(x); break;
+            }
+            document.getElementById("hasilSci").innerText = "Hasil: " + res.toFixed(4);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <button id="btnToggle">Sembunyikan / Tampilkan Kotak</button>
+    <div id="kotak" style="margin-top:10px; padding:15px; background:#d1ecf1;">
+        Konten Dinamis dengan jQuery
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#btnToggle").click(function () {
+                $("#kotak").fadeToggle();
+            });
+        });
+    </script>
+</body>
+
+</html>

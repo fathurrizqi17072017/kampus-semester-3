@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0"></script>
+</head>
+
+<body>
+    <h3>Operasi Matriks 2x2</h3>
+    <button onclick="hitungMatriks()">Jalankan Operasi Matriks</button>
+    <pre id="hasilMatriks"></pre>
+
+    <script>
+        function hitungMatriks() {
+            const A = tf.tensor2d([[4, 7], [2, 6]]);
+            const B = tf.tensor2d([[1, 2], [3, 4]]);
+
+            const transposeA = A.transpose().arraySync();
+            const tambahAB = A.add(B).arraySync();
+            const kaliAB = A.matMul(B).arraySync();
+
+            const arrA = A.arraySync();
+            const det = (arrA[0][0] * arrA[1][1]) - (arrA[0][1] * arrA[1][0]);
+            const inverseA = [
+                [+(arrA[1][1] / det).toFixed(2), +(-arrA[0][1] / det).toFixed(2)],
+                [+(-arrA[1][0] / det).toFixed(2), +(arrA[0][0] / det).toFixed(2)]
+            ];
+
+            document.getElementById("hasilMatriks").textContent =
+                "Matriks A     : " + JSON.stringify(arrA) + "\n" +
+                "Matriks B     : " + JSON.stringify(B.arraySync()) + "\n" +
+                "Transpose A   : " + JSON.stringify(transposeA) + "\n" +
+                "Penjumlahan   : " + JSON.stringify(tambahAB) + "\n" +
+                "Perkalian     : " + JSON.stringify(kaliAB) + "\n" +
+                "Inverse A     : " + JSON.stringify(inverseA);
+        }
+    </script>
+</body>
+
+</html>

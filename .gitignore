@@ -1,0 +1,19 @@
+# hasil kompilasi
+*.class
+*.jar
+bin/
+build/
+target/
+
+# editor & IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# arsip, dokumen, data besar
+*.zip
+*.pdf
